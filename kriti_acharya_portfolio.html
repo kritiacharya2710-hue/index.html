@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kriti Acharya — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --ink: #1a1410;
+      --accent: #c9603a;
+      --soft: #e8ddd0;
+      --muted: #8a7968;
+      --card: #ffffff;
+      --green: #3a6b4a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--soft);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 7rem 5% 4rem;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e4c5b4 0%, transparent 70%);
+      z-index: 0;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: .35rem .9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      opacity: 0;
+      animation: fadeUp .7s .4s forwards;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 440px;
+      opacity: 0;
+      animation: fadeUp .7s .6s forwards;
+    }
+    .hero-btns {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .7s .8s forwards;
+    }
+    .btn {
+      padding: .75rem 1.8rem;
+      border-radius: 3rem;
+      font-size: .9rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-primary:hover { background: #b0512e; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .avatar-ring {
+      width: 340px; height: 340px;
+      border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #e8a87c 50%, var(--soft) 100%);
+      display: flex; align-items: center; justify-content: center;
+      animation: morph 8s ease-in-out infinite, fadeIn .8s 1s both;
+      box-shadow: 0 30px 80px rgba(201,96,58,.2);
+    }
+    .avatar-inner {
+      width: 300px; height: 300px;
+      border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+      background: var(--soft);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .5rem;
+      font-size: 5rem;
+      animation: morph 8s ease-in-out infinite reverse;
+    }
+    .avatar-name-badge {
+      font-family: 'Playfair Display', serif;
+      font-size: .9rem;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 8%; }
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+    }
+    .divider {
+      width: 50px; height: 2px;
+      background: var(--accent);
+      margin: 1rem 0 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--card); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .stat-card {
+      background: var(--bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid var(--soft);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.07); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #3d3528;
+      margin-bottom: 1.1rem;
+    }
+    .about-text .highlight {
+      background: linear-gradient(to right, #f9e4d8, #faf7f2);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.3rem;
+      border-radius: 0 .5rem .5rem 0;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--card);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      border: 1px solid var(--soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--accent);
+      border-radius: 4px 0 0 4px;
+    }
+    .skill-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.09); }
+    .skill-icon { font-size: 2.2rem; margin-bottom: .8rem; }
+    .skill-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: .5rem; }
+    .skill-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+    .skill-tag {
+      display: inline-block;
+      margin-top: .9rem;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #fbeee8;
+      padding: .3rem .8rem;
+      border-radius: 2rem;
+    }
+
+    /* ── GOALS ── */
+    #goals { background: var(--ink); color: #f5ede4; }
+    #goals .section-label { color: #e8a87c; }
+    #goals .section-title { color: #f5ede4; }
+    #goals .divider { background: #e8a87c; }
+    .goals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+    .goal-item {
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      transition: background .3s, border .3s;
+    }
+    .goal-item:hover { background: rgba(255,255,255,.05); border-color: rgba(232,168,124,.5); }
+    .goal-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: rgba(232,168,124,.3);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .goal-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #f0e0d0;
+      margin-bottom: .5rem;
+    }
+    .goal-item p { font-size: .88rem; color: rgba(245,237,228,.6); line-height: 1.7; }
+
+    /* ── EXAMPLE WEBSITES ── */
+    #examples { background: var(--card); }
+    .examples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+    .example-card {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid var(--soft);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .example-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+    .example-thumb {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .example-body { padding: 1.4rem; }
+    .example-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .4rem; }
+    .example-body p { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .example-link {
+      font-size: .8rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: .05em;
+      font-weight: 500;
+      display: inline-flex; align-items: center; gap: .3rem;
+      transition: gap .2s;
+    }
+    .example-link:hover { gap: .6rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); text-align: center; }
+    .contact-box {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      border: 1px solid var(--soft);
+      box-shadow: 0 20px 60px rgba(0,0,0,.06);
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 1.8rem; font-size: .95rem; line-height: 1.7; }
+    .contact-chips { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .chip {
+      padding: .65rem 1.4rem;
+      border-radius: 3rem;
+      font-size: .85rem;
+      background: var(--bg);
+      border: 1px solid var(--soft);
+      color: var(--ink);
+      text-decoration: none;
+      transition: all .25s;
+    }
+    .chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.4);
+      text-align: center;
+      padding: 1.8rem;
+      font-size: .8rem;
+      letter-spacing: .05em;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+      25%      { border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%; }
+      50%      { border-radius: 55% 45% 60% 40% / 45% 60% 40% 55%; }
+      75%      { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 6% 3rem; }
+      .hero-visual { order: -1; }
+      .avatar-ring, .avatar-inner { width: 220px; height: 220px; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      section { padding: 3.5rem 6%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Kriti Acharya</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#examples">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hero-tag">✦ Open to Learning &amp; Collaboration</span>
+    <h1>Hi, I'm <em>Kriti</em><br>Acharya</h1>
+    <p class="hero-sub">
+      A 15-year-old creative spirit with a passion for art, music, and crafting — on a focused journey toward becoming a full-stack software engineer.
+    </p>
+    <div class="hero-btns">
+      <a href="#goals" class="btn btn-primary">My Journey →</a>
+      <a href="#examples" class="btn btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-inner">
+        <span>🌸</span>
+        <span class="avatar-name-badge">Kriti Acharya</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I Am</p>
+  <h2 class="section-title">A Little About Me</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Years Old</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10th</div>
+        <div class="stat-label">Class Passed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Creative Skills</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>
+        I'm <strong>Kriti Acharya</strong>, a passionate and curious 15-year-old who has recently completed my 10th standard. I believe in the power of creativity — whether it's on a canvas, through music, or with my hands crafting something new.
+      </p>
+      <p>
+        While I love art and expression, I'm equally fascinated by how technology shapes the world around us. I'm committed to building a strong foundation in computer science and engineering, and I'm just getting started on an exciting journey.
+      </p>
+      <div class="highlight">
+        "Every line of code is just another kind of art — and I intend to master both."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Do</p>
+  <h2 class="section-title">My Creative Skills</h2>
+  <div class="divider"></div>
+  <div class="skills-wrapper">
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <h3>Painting</h3>
+      <p>I express emotions and ideas through watercolours, sketching, and canvas work. Art has taught me patience, precision, and attention to detail — skills that translate beautifully into design.</p>
+      <span class="skill-tag">Visual Art</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎵</div>
+      <h3>Singing</h3>
+      <p>Music is my emotional outlet. From classical ragas to contemporary genres, singing has sharpened my discipline, memory, and the ability to connect with an audience.</p>
+      <span class="skill-tag">Performing Arts</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✂️</div>
+      <h3>Crafting</h3>
+      <p>From paper art to DIY projects, crafting lets me build tangible things from scratch. This maker mindset — designing, problem-solving, creating — mirrors how I approach engineering challenges.</p>
+      <span class="skill-tag">Maker Skills</span>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <p class="section-label">Where I'm Headed</p>
+  <h2 class="section-title">My Engineering Roadmap</h2>
+  <div class="divider"></div>
+  <div class="goals-grid">
+    <div class="goal-item">
+      <div class="goal-num">01</div>
+      <h3>Learn Programming Foundations</h3>
+      <p>Master Python and C++ as core languages — understanding logic, algorithms, and problem-solving from the ground up.</p>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">02</div>
+      <h3>Web & App Development</h3>
+      <p>Build real-world projects using HTML, CSS, JavaScript, and modern frameworks like React. Create things people actually use.</p>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">03</div>
+      <h3>Data Structures & Algorithms</h3>
+      <p>Develop strong logical thinking through DSA — the backbone of every great software engineer's skill set.</p>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">04</div>
+      <h3>Pursue a CS Degree</h3>
+      <p>Aim for a top engineering college to get a B.Tech in Computer Science — and build the academic foundation for a stellar career.</p>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">05</div>
+      <h3>Explore AI & Machine Learning</h3>
+      <p>Dive deep into AI/ML — the future of technology — and contribute to building intelligent, meaningful systems.</p>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">06</div>
+      <h3>Build & Ship Products</h3>
+      <p>Create apps, tools, and software that solve real problems — blending my creativity with technical expertise to make an impact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLE WEBSITES / WORK -->
+<section id="examples">
+  <p class="section-label">Inspiration & Learning</p>
+  <h2 class="section-title">Websites I Admire &amp; Learn From</h2>
+  <div class="divider"></div>
+  <p style="color:var(--muted); margin-bottom: 2rem; max-width:600px; line-height:1.7;">
+    As an aspiring developer, I study well-crafted websites to understand great design, user experience, and clean code. Here are some I find genuinely inspiring:
+  </p>
+  <div class="examples-grid">
+
+    <div class="example-card">
+      <div class="example-thumb" style="background: linear-gradient(135deg,#f5f0ff,#e0d5f5);">🌐</div>
+      <div class="example-body">
+        <h3>GitHub</h3>
+        <p>The home of open-source code. I explore repositories, study other developers' code, and use it to understand version control and collaboration.</p>
+        <a href="https://github.com" class="example-link" target="_blank">Visit github.com →</a>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-thumb" style="background: linear-gradient(135deg,#fff8e1,#ffe0b2);">📚</div>
+      <div class="example-body">
+        <h3>freeCodeCamp</h3>
+        <p>A fantastic free platform for learning web development — HTML, CSS, JavaScript and more. Perfect for beginners building real projects step by step.</p>
+        <a href="https://freecodecamp.org" class="example-link" target="_blank">Visit freecodecamp.org →</a>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-thumb" style="background: linear-gradient(135deg,#e8f5e9,#c8e6c9);">💻</div>
+      <div class="example-body">
+        <h3>W3Schools</h3>
+        <p>My go-to reference for HTML, CSS, and JavaScript documentation. Simple explanations, live try-it editors, and structured learning paths make it ideal.</p>
+        <a href="https://w3schools.com" class="example-link" target="_blank">Visit w3schools.com →</a>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-thumb" style="background: linear-gradient(135deg,#fce4ec,#f8bbd0);">🎯</div>
+      <div class="example-body">
+        <h3>Khan Academy</h3>
+        <p>From math to computing, Khan Academy's structured lessons help me strengthen both academic and programming fundamentals at my own pace.</p>
+        <a href="https://khanacademy.org" class="example-link" target="_blank">Visit khanacademy.org →</a>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-thumb" style="background: linear-gradient(135deg,#e3f2fd,#bbdefb);">⚡</div>
+      <div class="example-body">
+        <h3>CodePen</h3>
+        <p>A creative playground where developers share front-end experiments. I explore others' CSS art and animations for design inspiration and ideas.</p>
+        <a href="https://codepen.io" class="example-link" target="_blank">Visit codepen.io →</a>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-thumb" style="background: linear-gradient(135deg,#fff3e0,#ffe0b2);">🚀</div>
+      <div class="example-body">
+        <h3>CS50 by Harvard</h3>
+        <p>Harvard's free introductory computer science course online — one of the best ways to get a rigorous, world-class foundation in CS concepts.</p>
+        <a href="https://cs50.harvard.edu" class="example-link" target="_blank">Visit cs50.harvard.edu →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Say Hello</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="divider" style="margin: 1rem auto 2.5rem;"></div>
+  <div class="contact-box">
+    <p>
+      I'm always excited to connect with fellow learners, mentors, and collaborators. Whether you want to share resources, give guidance, or just say hi — feel free to reach out!
+    </p>
+    <div class="contact-chips">
+      <a href="mailto:kriti@example.com" class="chip">✉️ Email Me</a>
+      <a href="https://linkedin.com" class="chip" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com" class="chip" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; crafted with ♥ by <span>Kriti Acharya</span> &nbsp;·&nbsp; Aspiring Software Engineer &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const cards = document.querySelectorAll('.skill-card, .stat-card, .goal-item, .example-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity .5s ease, transform .5s ease, box-shadow .3s';
+    observer.observe(card);
+  });
+</script>
+
+</body>
+</html>
